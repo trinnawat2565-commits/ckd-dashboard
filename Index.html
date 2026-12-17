@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg1:#fdf2f8;--bg2:#f3e8ff;--surface-1:#ffffff;--border:#f1e4f3;--grid:#f3edf5;
+  --text-primary:#2a1e36;--text-secondary:#7a6b86;
+  --pink:#ec4c8c;--purple:#7c4ddc;--orange:#f7941d;--magenta:#c2307f;
+  --series-1:#7c4ddc;
+  --s1:#f8b4cf;--s2:#f07aab;--s3:#e0458a;--s4:#b9348f;--s5:#7d2e9e;--s6:#4a1f78;
+  --good:#0f7b4f;--warn:#b25d00;--crit:#c21f4f;--chip:#f6eef8;
+  --grad-side:linear-gradient(180deg,#8e2de2 0%,#c2307f 55%,#f7797d 100%);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Sarabun,system-ui,sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--text-primary);font-size:15px;min-height:100vh}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--grad-side);padding:18px 14px;color:#fff;display:flex;flex-direction:column;gap:12px}
+aside .brand{font-weight:700;font-size:17px;line-height:1.25;padding:4px 6px 10px}
+aside .brand small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.tile{border-radius:14px;padding:12px 14px;color:#fff;box-shadow:0 6px 16px rgba(60,10,80,.25);position:relative;overflow:hidden}
+.tile .l{font-size:12px;opacity:.95;text-transform:none}
+.tile .v{font-size:28px;font-weight:700;line-height:1.15}
+.tile .d{font-size:11.5px;opacity:.92}
+.tile:after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.14)}
+.t1{background:linear-gradient(135deg,#ff5fa2,#d6246e)}
+.t2{background:linear-gradient(135deg,#a66cff,#6a35d0)}
+.t3{background:linear-gradient(135deg,#ff7a7a,#d81b60)}
+.t4{background:linear-gradient(135deg,#7b61ff,#4b2bb5)}
+.t5{background:linear-gradient(135deg,#ffb347,#f26b1d)}
+.t6{background:linear-gradient(135deg,#f06292,#9c27b0)}
+.content{padding:16px 22px 30px;min-width:0}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
+.topbar h1{font-size:21px;margin:0;font-weight:700;color:var(--magenta);flex:1;min-width:220px}
+.user{display:flex;align-items:center;gap:8px;background:var(--surface-1);border-radius:20px;padding:4px 12px 4px 4px;font-size:12.5px;color:var(--text-secondary);box-shadow:0 2px 8px rgba(120,40,140,.08)}
+.user b{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+nav button,.pill{border:0;font:inherit;font-size:13.5px;padding:6px 16px;border-radius:20px;cursor:pointer;background:var(--surface-1);color:var(--magenta);box-shadow:0 2px 6px rgba(194,48,127,.12)}
+nav button.on{background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+select,input,textarea{font:inherit;font-size:14px;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:20px;padding:6px 14px}
+.form input,.form select{border-radius:10px}
+button.btn{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--surface-1);color:var(--magenta);border-radius:20px;padding:6px 16px;cursor:pointer}
+button.primary{background:linear-gradient(90deg,var(--pink),var(--purple));border:0;color:#fff;font-weight:600}
+.grid{display:grid;gap:14px}
+.row-a{grid-template-columns:1.4fr 1fr}
+.row-b{grid-template-columns:1fr 1fr}
+.row-c{grid-template-columns:1.3fr 1fr 1fr}
+.cards2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr));align-items:start}
+@media (max-width:1100px){.row-a,.row-b,.row-c{grid-template-columns:1fr}.app{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap}aside .tile{flex:1 1 160px}}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(120,40,140,.07)}
+.card h2{font-size:14.5px;margin:0 0 2px;font-weight:700;color:var(--text-primary);text-transform:uppercase;letter-spacing:.2px}
+.card .sub{color:var(--text-secondary);font-size:12.5px;margin-bottom:10px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--text-secondary);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.srow{display:grid;grid-template-columns:80px 1fr 56px;align-items:center;gap:8px;margin:9px 0;font-size:13px}
+.stack{display:flex;height:24px;gap:2px}
+.stack div{height:100%}
+.stack div:first-child{border-radius:6px 0 0 6px}.stack div:last-child{border-radius:0 6px 6px 0}
+.hrow{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.hbar{display:flex;align-items:center;gap:6px}
+.hbar b{display:block;flex:none;height:14px;background:linear-gradient(90deg,var(--pink),var(--purple));border-radius:0 7px 7px 0;min-width:2px}
+.hbar span{color:var(--text-secondary);white-space:nowrap}
+.cols{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:1px solid var(--grid);padding-top:16px}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11.5px;color:var(--text-secondary)}
+.cols .c b{width:62%;max-width:30px;background:linear-gradient(180deg,var(--orange),var(--pink));border-radius:6px 6px 0 0;min-height:1px}
+.xlab{display:flex;gap:6px;font-size:10.5px;color:var(--text-secondary);margin-top:3px}.xlab span{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden}
+.donut{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.donut svg{flex:none}
+.dleg{font-size:12.5px;flex:1;min-width:140px}
+.dleg div{display:flex;align-items:center;gap:6px;margin:4px 0}
+.dleg i{width:10px;height:10px;border-radius:3px;flex:none}
+.dleg span{flex:1}.dleg em{font-style:normal;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:left}
+th{color:#fff;background:transparent;font-weight:600}
+tr:has(> th){background:linear-gradient(90deg,var(--magenta),var(--purple))}
+th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.heat td,.heat th{padding:5px 5px}.heat td.n{min-width:36px}
+.heat td:first-child{white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;background:var(--chip);color:var(--magenta);font-size:12px}
+.st-crit{color:var(--crit);font-weight:600}.st-warn{color:var(--warn);font-weight:600}.st-good{color:var(--good);font-weight:600}
+.empty{color:var(--text-secondary);font-size:13px}
+#tip{position:fixed;pointer-events:none;background:#2a1e36;color:#fff;font-size:12px;padding:6px 9px;border-radius:8px;display:none;z-index:99;max-width:260px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.form label{display:flex;flex-direction:column;font-size:13px;color:var(--text-secondary);gap:3px}
+.hidden{display:none!important}
+.list-item{padding:8px 10px;border-bottom:1px solid var(--grid);cursor:pointer;border-radius:8px}.list-item:hover{background:var(--chip)}
+#toast{position:fixed;bottom:20px;right:20px;background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;padding:10px 18px;border-radius:20px;display:none}
+.modal{position:fixed;inset:0;background:rgba(42,30,54,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal .card{width:min(720px,94vw);max-height:90vh;overflow:auto}
+.pager{display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--text-secondary);font-size:13px}
+#status{font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand">CKD Dashboard<small>คลินิก DM / HT · โรคไตเรื้อรัง</small></div>
+  <div id="kpis" style="display:contents"></div>
+</aside>
+<div class="content">
+  <div class="topbar">
+    <h1 id="pageTitle">CKD Overview Dashboard</h1>
+    <div class="user"><b></b><span id="status">กำลังโหลดข้อมูล…</span></div>
+  </div>
+  <nav id="tabs">
+    <button data-t="dash" class="on">Dashboard</button>
+    <button data-t="entry">บันทึกผลตรวจ</button>
+    <button data-t="reg">ทะเบียนผู้ป่วย</button>
+    <button data-t="follow">รายชื่อติดตาม</button>
+  </nav>
+<!-- DASHBOARD -->
+<section id="v-dash">
+  <div class="filters">
+    <select id="fUnit"><option value="">ทุกหน่วยบริการ</option></select>
+    <select id="fClinic"><option value="">ทุกคลินิก</option><option>DM</option><option>HT</option><option>DM+HT</option></select>
+    <select id="fAlive"><option value="alive">ไม่รวมผู้เสียชีวิต</option><option value="all">รวมทั้งหมด</option></select>
+  </div>
+  <div class="grid row-a">
+    <div class="card"><h2>CKD stage แยกตามคลินิก</h2><div class="sub">สัดส่วนผู้ป่วยตาม eGFR ล่าสุด</div><div id="cStage"></div></div>
+    <div class="card"><h2>สัดส่วน CKD stage รวม</h2><div class="sub">ผู้ป่วยที่มีผล eGFR</div><div id="cDonut"></div></div>
+  </div>
+  <div class="grid row-b" style="margin-top:14px">
+    <div class="card"><h2>ร้อยละ CKD ระยะ 3–5 รายหน่วยบริการ</h2><div class="sub">eGFR &lt; 60 จากผลล่าสุด เรียงจากมากไปน้อย</div><div id="cUnit"></div></div>
+    <div class="card"><h2>หน่วยบริการ × ระยะ</h2><div class="sub">จำนวนผู้ป่วย · สีเข้ม = สัดส่วนในหน่วยนั้นมาก</div><div id="cHeat" style="overflow:auto"></div></div>
+  </div>
+  <div class="grid row-c" style="margin-top:14px">
+    <div class="card"><h2>ผลตรวจ Creatinine รายเดือน</h2><div class="sub">จำนวนผลตรวจ 12 เดือนล่าสุด</div><div id="cMonth"></div></div>
+    <div class="card"><h2>ผู้ป่วยตามคลินิก</h2><div class="sub">DM / HT / DM+HT</div><div id="cClinic"></div></div>
+    <div class="card"><h2>การบำบัดทดแทนไต</h2><div class="sub">ผู้ป่วยระยะ 5 ตามสถานะ RRT</div><div id="cRrt"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>การควบคุมโรค (HbA1c, BP, UACR, K)</h2><div class="sub">จากผลล่าสุดของแต่ละคน · จะแสดงเมื่อเริ่มบันทึกข้อมูล</div><div id="cCtrl"></div></div>
+</section>
+<!-- ENTRY -->
+<section id="v-entry" class="hidden">
+  <div class="grid cards2">
+    <div class="card">
+      <h2>ค้นหาผู้ป่วย</h2><div class="sub">พิมพ์ HN หรือชื่อ</div>
+      <input id="q" style="width:100%" placeholder="เช่น 480021782 หรือ สมชาย" autocomplete="off">
+      <div id="qres"></div>
+    </div>
+    <div class="card" id="ptCard"><div class="empty">ยังไม่ได้เลือกผู้ป่วย</div></div>
+  </div>
+  <div class="card hidden" id="labForm" style="margin-top:14px">
+    <h2>บันทึกผลตรวจ</h2><div class="sub">กรอกเฉพาะรายการที่มีผล · eGFR คำนวณอัตโนมัติจาก Creatinine (CKD-EPI 2009) แก้ไขได้</div>
+    <div class="form">
+      <label>วันที่ตรวจ<input type="date" id="lDate"></label>
+      <label>Creatinine (mg/dL)<input type="number" step="0.01" id="lCr"></label>
+      <label>eGFR (mL/min/1.73m²)<input type="number" step="0.001" id="lEgfr"></label>
+      <label>Stage<input id="lStage" disabled></label>
+      <label>HbA1c (%)<input type="number" step="0.1" id="lA1c"></label>
+      <label>SBP (mmHg)<input type="number" id="lSbp"></label>
+      <label>DBP (mmHg)<input type="number" id="lDbp"></label>
+      <label>UACR (mg/g)<input type="number" step="0.1" id="lUacr"></label>
+      <label>Potassium (mmol/L)<input type="number" step="0.1" id="lK"></label>
+      <label>ผู้บันทึก<input id="lBy"></label>
+    </div>
+    <div style="margin-top:12px"><button class="btn primary" id="lSave">บันทึก</button> <span id="lMsg" class="empty"></span></div>
+  </div>
+</section>
+
+<!-- REGISTRY -->
+<section id="v-reg" class="hidden">
+  <div class="filters">
+    <input id="rQ" placeholder="ค้นหา HN / ชื่อ" style="min-width:220px">
+    <select id="rUnit"><option value="">ทุกหน่วยบริการ</option></select>
+    <select id="rClinic"><option value="">ทุกคลินิก</option><option>DM</option><option>HT</option><option>DM+HT</option></select>
+    <select id="rStage"><option value="">ทุกระยะ</option><option>G1</option><option>G2</option><option>G3a</option><option>G3b</option><option>G4</option><option>G5</option><option value="-">ไม่มีผล</option></select>
+    <button class="btn primary" id="rAdd">+ เพิ่มผู้ป่วย</button>
+  </div>
+  <div class="card"><div id="rTable"></div></div>
+</section>
+
+<!-- FOLLOW-UP -->
+<section id="v-follow" class="hidden">
+  <div class="filters">
+    <select id="wUnit"><option value="">ทุกหน่วยบริการ</option></select>
+    <select id="wType">
+      <option value="g45">ระยะ G4–G5 (ยังไม่ได้ RRT)</option>
+      <option value="drop">eGFR ลดลงเร็ว (&gt; 5 ต่อปี)</option>
+      <option value="overdue">ไม่ได้ตรวจ Creatinine เกิน 12 เดือน</option>
+      <option value="k">Potassium &gt; 5.5 (ผลล่าสุด)</option>
+    </select>
+    <button class="btn" id="wCsv">ดาวน์โหลด CSV</button>
+  </div>
+  <div class="card"><div id="wTable"></div></div>
+</section>
+</div>
+</div>
+<div id="tip"></div><div id="toast"></div>
+<div id="modal" class="modal hidden"></div>
+<script>
+var STAGES=['G1','G2','G3a','G3b','G4','G5'];
+var SCOL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s6)'];
+var RRT_ACTIVE={HD:1,CAPD:1,KT:1};
+var S={patients:[],labs:[],units:[],today:'',byHn:{},labsByHn:{},sel:null};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function $(id){return document.getElementById(id);}
+function fmt(n,d){return n==null||isNaN(n)?'–':Number(n).toLocaleString('th-TH',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:d||0});}
+function pct(a,b){return b?a*100/b:null;}
+var TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function thDate(iso){if(!iso)return '–';var p=iso.split('-');return Number(p[2])+' '+TH_M[Number(p[1])-1]+' '+String(Number(p[0])+543).slice(2);}
+function daysBetween(a,b){return (new Date(b)-new Date(a))/864e5;}
+
+function ckdEpi2009(cr,age,sex){cr=Number(cr);age=Number(age);
+  if(!(cr>0)||!(age>0)||(sex!=='ชาย'&&sex!=='หญิง'))return null;
+  var f=sex==='หญิง',k=f?0.7:0.9,a=f?-0.329:-0.411;
+  return Math.round(141*Math.pow(Math.min(cr/k,1),a)*Math.pow(Math.max(cr/k,1),-1.209)*Math.pow(0.993,age)*(f?1.018:1)*1000)/1000;}
+function stageOf(e){if(e==null||e===''||isNaN(e))return '';e=Number(e);return e>=90?'G1':e>=60?'G2':e>=45?'G3a':e>=30?'G3b':e>=15?'G4':'G5';}
+
+// ---------- derive per-patient summary ----------
+function index(){
+  S.byHn={};S.labsByHn={};
+  S.patients.forEach(function(p){S.byHn[p.hn]=p;});
+  S.labs.forEach(function(l){(S.labsByHn[l.hn]=S.labsByHn[l.hn]||[]).push(l);});
+  S.patients.forEach(derive);
+}
+function derive(p){
+  var ls=(S.labsByHn[p.hn]||[]).slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+  S.labsByHn[p.hn]=ls;
+  p.eg=null;p.stage='';p.egDate=null;p.crDate=null;p.a1c=null;p.sbp=null;p.dbp=null;p.uacr=null;p.k=null;p.slope=null;
+  var eg=[];
+  ls.forEach(function(l){
+    if(l.egfr!=null){p.eg=Number(l.egfr);p.stage=l.stage||stageOf(l.egfr);p.egDate=l.date;eg.push([l.date,Number(l.egfr)]);}
+    if(l.cr!=null)p.crDate=l.date;
+    if(l.a1c!=null)p.a1c=Number(l.a1c);
+    if(l.sbp!=null&&l.dbp!=null){p.sbp=Number(l.sbp);p.dbp=Number(l.dbp);}
+    if(l.uacr!=null)p.uacr=Number(l.uacr);
+    if(l.k!=null)p.k=Number(l.k);
+  });
+  if(eg.length>=2){ // least-squares slope per year, need >=90 days span
+    var t0=eg[0][0],xs=eg.map(function(e){return daysBetween(t0,e[0])/365.25;}),ys=eg.map(function(e){return e[1];});
+    var span=xs[xs.length-1];
+    if(span>=0.25){var mx=avg(xs),my=avg(ys),num=0,den=0;
+      xs.forEach(function(x,i){num+=(x-mx)*(ys[i]-my);den+=(x-mx)*(x-mx);});p.slope=den?num/den:null;}
+  }
+}
+function avg(a){return a.reduce(function(s,x){return s+x;},0)/a.length;}
+
+// ---------- tooltip ----------
+document.addEventListener('mouseover',function(e){var t=e.target.closest('[data-tip]');var tip=$('tip');
+  if(t){tip.innerHTML=t.getAttribute('data-tip');tip.style.display='block';}else tip.style.display='none';});
+document.addEventListener('mousemove',function(e){var tip=$('tip');tip.style.left=Math.min(e.clientX+14,innerWidth-270)+'px';tip.style.top=(e.clientY+14)+'px';});
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none';},3000);}
+
+// ---------- dashboard ----------
+function filtered(){
+  var u=$('fUnit').value,c=$('fClinic').value,al=$('fAlive').value;
+  return S.patients.filter(function(p){return (!u||p.unit===u)&&(!c||p.clinic===c)&&(al==='all'||p.rrt!=='เสียชีวิต');});
+}
+function isCkd35(p){return ['G3a','G3b','G4','G5'].indexOf(p.stage)>=0;}
+var kpiN=0;
+function kpi(label,v,detail){kpiN++;return '<div class="tile t'+kpiN+'"><div class="l">'+label+'</div><div class="v">'+v+'</div><div class="d">'+(detail||'')+'</div></div>';}
+var CLIN_COL={'DM':'#ec4c8c','HT':'#7c4ddc','DM+HT':'#f7941d'};
+function donut(items,center,sub){
+  var tot=items.reduce(function(a,x){return a+x.v;},0),R=58,C=2*Math.PI*R,off=0,gap=items.filter(function(x){return x.v;}).length>1?2:0;
+  var arcs=items.map(function(x){if(!x.v)return '';var len=x.v/tot*C;var seg='<circle r="'+R+'" cx="80" cy="80" fill="none" stroke="'+x.c+'" stroke-width="26" stroke-dasharray="'+Math.max(len-gap,0.5)+' '+(C-Math.max(len-gap,0.5))+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 80 80)" data-tip="'+esc(x.l)+': '+fmt(x.v)+' คน ('+fmt(x.v*100/tot,1)+'%)"/>';off+=len;return seg;}).join('');
+  return '<div class="donut"><svg width="160" height="160" viewBox="0 0 160 160" role="img">'+arcs+
+    '<text x="80" y="78" text-anchor="middle" font-size="22" font-weight="700" fill="var(--text-primary)">'+center+'</text>'+
+    '<text x="80" y="97" text-anchor="middle" font-size="11" fill="var(--text-secondary)">'+(sub||'')+'</text></svg>'+
+    '<div class="dleg">'+items.map(function(x){return '<div><i style="background:'+x.c+'"></i><span>'+esc(x.l)+'</span><em>'+fmt(x.v)+' · '+fmt(tot?x.v*100/tot:0,1)+'%</em></div>';}).join('')+'</div></div>';
+}
+
+function renderDash(){
+  var ps=filtered(),n=ps.length,withEg=ps.filter(function(p){return p.stage;});
+  var c35=withEg.filter(isCkd35).length,g45=ps.filter(function(p){return p.stage==='G4'||p.stage==='G5';}).length;
+  var rrt=ps.filter(function(p){return RRT_ACTIVE[p.rrt];}).length;
+  var cut=new Date(new Date(S.today)-365*864e5).toISOString().slice(0,10);
+  var tested=ps.filter(function(p){return p.crDate&&p.crDate>=cut;}).length;
+  var drop=ps.filter(function(p){return p.slope!=null&&p.slope<-5;}).length;
+  var withSlope=ps.filter(function(p){return p.slope!=null;}).length;
+  kpiN=0;
+  $('kpis').innerHTML=
+    kpi('ผู้ป่วยในทะเบียน',fmt(n),'มีผล eGFR '+fmt(withEg.length)+' คน')+
+    kpi('CKD ระยะ 3–5',fmt(c35),fmt(pct(c35,withEg.length),1)+'% ของผู้มีผล eGFR')+
+    kpi('ระยะ 4–5',fmt(g45),'ควรส่งพบอายุรแพทย์โรคไต')+
+    kpi('ได้รับ RRT (HD/CAPD/KT)',fmt(rrt),'')+
+    kpi('ตรวจ Cr ใน 12 เดือน',fmt(pct(tested,n),1)+'%',fmt(tested)+' จาก '+fmt(n)+' คน')+
+    kpi('eGFR ลดเร็ว &gt;5/ปี',withSlope?fmt(drop):'–',withSlope?'จาก '+fmt(withSlope)+' คนที่มีผล ≥2 ครั้ง':'ต้องมีผล eGFR ≥ 2 ครั้ง');
+  renderStage(withEg);renderDonut(withEg);renderClinic(ps);renderUnit(withEg);renderHeat(withEg);renderRrt(ps);renderMonth(ps);renderCtrl(ps);
+}
+function legendStages(){return '<div class="legend">'+STAGES.map(function(s,i){return '<span><i style="background:'+SCOL[i]+'"></i>'+s+'</span>';}).join('')+'</div>';}
+function renderDonut(ps){
+  var items=STAGES.map(function(s,i){return {l:s,v:ps.filter(function(p){return p.stage===s;}).length,c:SCOL[i]};});
+  var c35=ps.filter(isCkd35).length;
+  $('cDonut').innerHTML=ps.length?donut(items,fmt(pct(c35,ps.length),1)+'%','CKD ระยะ 3–5'):'<div class="empty">ไม่มีข้อมูล</div>';
+}
+function renderClinic(ps){
+  var items=['DM','HT','DM+HT'].map(function(c){return {l:c,v:ps.filter(function(p){return p.clinic===c;}).length,c:CLIN_COL[c]};});
+  $('cClinic').innerHTML=ps.length?donut(items,fmt(ps.length),'คน'):'<div class="empty">ไม่มีข้อมูล</div>';
+}
+function renderStage(ps){
+  var groups=['DM','HT','DM+HT',''];
+  var h=legendStages();
+  groups.forEach(function(g){
+    var sub=ps.filter(function(p){return !g||p.clinic===g;});if(!sub.length)return;
+    var cnt=STAGES.map(function(s){return sub.filter(function(p){return p.stage===s;}).length;});
+    h+='<div class="srow"><span>'+(g?'<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+CLIN_COL[g]+';margin-right:6px"></i>'+g:'<b>รวม</b>')+'</span><div class="stack">'+cnt.map(function(c,i){if(!c)return '';
+      return '<div style="width:'+(c*100/sub.length)+'%;background:'+SCOL[i]+'" data-tip="'+esc(g||'รวม')+' · '+STAGES[i]+'<br>'+fmt(c)+' คน ('+fmt(c*100/sub.length,1)+'%)"></div>';}).join('')+
+      '</div><span class="n" style="text-align:right;color:var(--text-secondary)">'+fmt(sub.length)+'</span></div>';
+  });
+  $('cStage').innerHTML=ps.length?h:'<div class="empty">ไม่มีข้อมูล</div>';
+}
+function unitsOf(ps){var m={};ps.forEach(function(p){(m[p.unit]=m[p.unit]||[]).push(p);});return m;}
+function renderUnit(ps){
+  var m=unitsOf(ps),rows=Object.keys(m).map(function(u){var c=m[u].filter(isCkd35).length;return {u:u,c:c,n:m[u].length,p:c*100/m[u].length};})
+    .sort(function(a,b){return b.p-a.p;});
+  var max=Math.max.apply(null,rows.map(function(r){return r.p;}).concat([1]));
+  $('cUnit').innerHTML=rows.map(function(r){return '<div class="hrow"><span>'+esc(r.u)+'</span><div class="hbar" data-tip="'+esc(r.u)+'<br>CKD 3–5: '+fmt(r.c)+' จาก '+fmt(r.n)+' คน"><b style="width:'+(r.p/max*55)+'%"></b><span>'+fmt(r.p,1)+'% ('+fmt(r.c)+'/'+fmt(r.n)+')</span></div></div>';}).join('')||'<div class="empty">ไม่มีข้อมูล</div>';
+}
+function renderHeat(ps){
+  var m=unitsOf(ps),us=Object.keys(m).sort();
+  var h='<table class="heat"><tr><th>หน่วยบริการ</th>'+STAGES.map(function(s){return '<th class="n">'+s+'</th>';}).join('')+'<th class="n">รวม</th></tr>';
+  us.forEach(function(u){var sub=m[u];h+='<tr><td title="'+esc(u)+'">'+esc(u.replace('รพ.สต.บ้าน','รพ.สต.').replace('โรงพยาบาล','รพ.'))+'</td>';
+    STAGES.forEach(function(s){var c=sub.filter(function(p){return p.stage===s;}).length,f=c/sub.length;
+      var a=Math.min(1,f/0.5);var dark=a>0.55;
+      h+='<td class="n" style="background:color-mix(in srgb,var(--series-1) '+Math.round(a*85)+'%,transparent);'+(dark?'color:#fff':'')+'" data-tip="'+esc(u)+' · '+s+': '+fmt(c)+' คน ('+fmt(f*100,1)+'%)">'+fmt(c)+'</td>';});
+    h+='<td class="n"><b>'+fmt(sub.length)+'</b></td></tr>';});
+  $('cHeat').innerHTML=us.length?h+'</table>':'<div class="empty">ไม่มีข้อมูล</div>';
+}
+function renderRrt(ps){
+  var g5=ps.filter(function(p){return p.stage==='G5'||p.rrt;}),m={};
+  g5.forEach(function(p){var k=p.rrt||'ยังไม่ระบุ';m[k]=(m[k]||0)+1;});
+  var rows=Object.keys(m).map(function(k){return [k,m[k]];}).sort(function(a,b){return b[1]-a[1];});
+  var max=Math.max.apply(null,rows.map(function(r){return r[1];}).concat([1]));
+  $('cRrt').innerHTML=rows.length?rows.map(function(r){return '<div class="hrow" style="grid-template-columns:96px 1fr"><span>'+esc(r[0])+'</span><div class="hbar" data-tip="'+esc(r[0])+': '+fmt(r[1])+' คน"><b style="width:'+(r[1]/max*80)+'%"></b><span>'+fmt(r[1])+'</span></div></div>';}).join(''):'<div class="empty">ไม่มีผู้ป่วยระยะ 5</div>';
+}
+function renderMonth(ps){
+  var hs={};ps.forEach(function(p){hs[p.hn]=1;});
+  var end=new Date(S.today),months=[];
+  for(var i=11;i>=0;i--){var d=new Date(end.getFullYear(),end.getMonth()-i,1);months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
+  var cnt={};months.forEach(function(m){cnt[m]=0;});
+  S.labs.forEach(function(l){if(l.cr!=null&&hs[l.hn]&&l.date){var k=l.date.slice(0,7);if(k in cnt)cnt[k]++;}});
+  var max=Math.max.apply(null,months.map(function(m){return cnt[m];}).concat([1]));
+  var lab=function(m){var p=m.split('-');return TH_M[Number(p[1])-1]+String(Number(p[0])+543).slice(2);};
+  $('cMonth').innerHTML='<div class="cols">'+months.map(function(m){return '<div class="c" data-tip="'+lab(m)+': '+fmt(cnt[m])+' ผล"><span>'+(cnt[m]?fmt(cnt[m]):'')+'</span><b style="height:'+(cnt[m]/max*100)+'%"></b></div>';}).join('')+'</div><div class="xlab">'+months.map(function(m,i){var p=m.split('-');return '<span>'+(i===0||p[1]==='01'?lab(m):TH_M[Number(p[1])-1])+'</span>';}).join('')+'</div>';
+}
+function renderCtrl(ps){
+  var dm=ps.filter(function(p){return p.clinic==='DM'||p.clinic==='DM+HT';});
+  var a=dm.filter(function(p){return p.a1c!=null;}),aOk=a.filter(function(p){return p.a1c<7;}).length;
+  var b=ps.filter(function(p){return p.sbp!=null;}),bOk=b.filter(function(p){return p.sbp<140&&p.dbp<90;}).length;
+  var u=ps.filter(function(p){return p.uacr!=null;}),u30=u.filter(function(p){return p.uacr>=30;}).length;
+  var k=ps.filter(function(p){return p.k!=null;}),kH=k.filter(function(p){return p.k>5.5;}).length;
+  var row=function(l,v,d){return '<tr><td>'+l+'</td><td class="n"><b>'+v+'</b></td><td class="empty">'+d+'</td></tr>';};
+  var none='ยังไม่มีข้อมูล';
+  $('cCtrl').innerHTML='<table>'+
+    row('HbA1c &lt; 7% (DM, DM+HT)',a.length?fmt(pct(aOk,a.length),1)+'%':'–',a.length?fmt(aOk)+'/'+fmt(a.length)+' คนที่มีผล · ตรวจแล้ว '+fmt(pct(a.length,dm.length),1)+'%':none)+
+    row('BP &lt; 140/90',b.length?fmt(pct(bOk,b.length),1)+'%':'–',b.length?fmt(bOk)+'/'+fmt(b.length)+' คนที่มีผล':none)+
+    row('ตรวจ UACR แล้ว',u.length?fmt(pct(u.length,ps.length),1)+'%':'–',u.length?'UACR ≥ 30 mg/g: '+fmt(u30)+' คน':none)+
+    row('Potassium &gt; 5.5',k.length?fmt(kH)+' คน':'–',k.length?'จาก '+fmt(k.length)+' คนที่มีผล':none)+'</table>';
+}
+
+// ---------- entry ----------
+function search(q,limit){q=q.trim().toLowerCase();if(!q)return [];
+  var out=[];for(var i=0;i<S.patients.length&&out.length<(limit||20);i++){var p=S.patients[i];
+    if(p.hn.indexOf(q)>=0||String(p.name).toLowerCase().indexOf(q)>=0)out.push(p);}return out;}
+function stCls(s){return s==='G5'||s==='G4'?'st-crit':s==='G3b'||s==='G3a'?'st-warn':s?'st-good':'';}
+function selectPt(hn){
+  var p=S.byHn[hn];if(!p)return;S.sel=hn;$('qres').innerHTML='';$('q').value=p.hn+' '+p.name;
+  var ls=S.labsByHn[hn]||[];
+  $('ptCard').innerHTML='<h2>'+esc(p.name)+' <span class="tag">HN '+esc(p.hn)+'</span></h2>'+
+    '<div class="sub">'+esc(p.sex)+' · '+esc(p.age)+' ปี · '+esc(p.clinic)+' · '+esc(p.unit)+(p.rrt?' · <b>'+esc(p.rrt)+'</b>':'')+'</div>'+
+    '<div>eGFR ล่าสุด: <b class="'+stCls(p.stage)+'">'+fmt(p.eg,1)+' ('+(p.stage||'–')+')</b> เมื่อ '+thDate(p.egDate)+
+    (p.slope!=null?' · แนวโน้ม '+fmt(p.slope,1)+' ต่อปี':'')+'</div>'+
+    '<table style="margin-top:8px"><tr><th>วันที่</th><th class="n">Cr</th><th class="n">eGFR</th><th>Stage</th><th class="n">HbA1c</th><th class="n">BP</th><th class="n">UACR</th><th class="n">K</th></tr>'+
+    ls.slice().reverse().map(function(l){return '<tr><td>'+thDate(l.date)+'</td><td class="n">'+fmt(l.cr,2)+'</td><td class="n">'+fmt(l.egfr,1)+'</td><td>'+esc(l.stage||'')+'</td><td class="n">'+fmt(l.a1c,1)+'</td><td class="n">'+(l.sbp!=null?l.sbp+'/'+(l.dbp==null?'–':l.dbp):'–')+'</td><td class="n">'+fmt(l.uacr,1)+'</td><td class="n">'+fmt(l.k,1)+'</td></tr>';}).join('')+'</table>';
+  $('labForm').classList.remove('hidden');
+  ['lCr','lEgfr','lStage','lA1c','lSbp','lDbp','lUacr','lK'].forEach(function(i){$(i).value='';});
+  $('lDate').value=S.today;$('lMsg').textContent='';
+}
+function autoEgfr(){var p=S.byHn[S.sel];if(!p)return;var e=ckdEpi2009($('lCr').value,p.age,p.sex);
+  $('lEgfr').value=e==null?'':e;$('lStage').value=stageOf(e);
+  if($('lCr').value&&e==null)$('lMsg').textContent='คำนวณ eGFR ไม่ได้: ข้อมูลเพศ/อายุในทะเบียนไม่ครบ กรุณากรอก eGFR เอง';}
+function saveLab(){
+  var rec={hn:S.sel,date:$('lDate').value,cr:$('lCr').value,egfr:$('lEgfr').value,a1c:$('lA1c').value,sbp:$('lSbp').value,dbp:$('lDbp').value,uacr:$('lUacr').value,k:$('lK').value,by:$('lBy').value};
+  try{localStorage.setItem('ckd_by',rec.by);}catch(e){}
+  $('lSave').disabled=true;$('lMsg').textContent='กำลังบันทึก…';
+  google.script.run.withSuccessHandler(function(res){var l=JSON.parse(res);S.labs.push(l);(S.labsByHn[l.hn]=S.labsByHn[l.hn]||[]).push(l);
+      derive(S.byHn[l.hn]);selectPt(l.hn);$('lSave').disabled=false;toast('บันทึกแล้ว');renderDash();})
+    .withFailureHandler(function(e){$('lSave').disabled=false;$('lMsg').textContent='บันทึกไม่สำเร็จ: '+e.message;})
+    .saveLab(rec);
+}
+
+// ---------- registry ----------
+var regPage=0;
+function regRows(){var q=$('rQ').value.trim().toLowerCase(),u=$('rUnit').value,c=$('rClinic').value,s=$('rStage').value;
+  return S.patients.filter(function(p){return (!q||p.hn.indexOf(q)>=0||String(p.name).toLowerCase().indexOf(q)>=0)&&(!u||p.unit===u)&&(!c||p.clinic===c)&&(!s||(s==='-'?!p.stage:p.stage===s));});}
+function renderReg(){
+  var rows=regRows(),per=50,pages=Math.max(1,Math.ceil(rows.length/per));regPage=Math.min(regPage,pages-1);
+  var h='<table><tr><th>HN</th><th>ชื่อ-สกุล</th><th class="n">อายุ</th><th>คลินิก</th><th>หน่วยบริการ</th><th class="n">eGFR</th><th>Stage</th><th>ตรวจล่าสุด</th><th>RRT</th><th></th></tr>';
+  rows.slice(regPage*per,regPage*per+per).forEach(function(p){h+='<tr><td>'+esc(p.hn)+'</td><td>'+esc(p.name)+(p.note?' <span class="tag">'+esc(p.note)+'</span>':'')+'</td><td class="n">'+esc(p.age)+'</td><td>'+esc(p.clinic)+'</td><td>'+esc(p.unit)+'</td><td class="n">'+fmt(p.eg,1)+'</td><td class="'+stCls(p.stage)+'">'+esc(p.stage||'–')+'</td><td>'+thDate(p.egDate)+'</td><td>'+esc(p.rrt)+'</td><td><button class="btn" data-edit="'+esc(p.hn)+'">แก้ไข</button> <button class="btn" data-lab="'+esc(p.hn)+'">+ผลตรวจ</button></td></tr>';});
+  h+='</table><div class="pager"><button class="btn" id="pPrev">‹</button> หน้า '+(regPage+1)+'/'+pages+' · '+fmt(rows.length)+' คน <button class="btn" id="pNext">›</button></div>';
+  $('rTable').innerHTML=h;
+  $('pPrev').onclick=function(){if(regPage>0){regPage--;renderReg();}};$('pNext').onclick=function(){if(regPage<pages-1){regPage++;renderReg();}};
+}
+function opt(list,v){return list.map(function(x){return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>';}).join('');}
+function editPt(hn){
+  var p=S.byHn[hn]||{hn:'',name:'',sex:'',age:'',addr:'',unit:'',hcode:'',clinic:'',rrt:'',note:''};var isNew=!S.byHn[hn];
+  var units=S.units.map(function(u){return u.unit;});
+  $('modal').innerHTML='<div class="card"><h2>'+(isNew?'เพิ่มผู้ป่วย':'แก้ไขข้อมูลผู้ป่วย')+'</h2><div class="sub">เพศและอายุใช้คำนวณ eGFR</div><div class="form">'+
+    '<label>HN<input id="mHn" value="'+esc(p.hn)+'" '+(isNew?'':'disabled')+'></label>'+
+    '<label>ชื่อ-สกุล<input id="mName" value="'+esc(p.name)+'"></label>'+
+    '<label>เพศ<select id="mSex"><option value=""></option>'+opt(['ชาย','หญิง'],p.sex)+'</select></label>'+
+    '<label>อายุ (ปี)<input type="number" id="mAge" value="'+esc(p.age)+'"></label>'+
+    '<label>คลินิก<select id="mClinic"><option value=""></option>'+opt(['DM','HT','DM+HT'],p.clinic)+'</select></label>'+
+    '<label>หน่วยบริการ<select id="mUnit"><option value=""></option>'+opt(units,p.unit)+'</select></label>'+
+    '<label>สถานะ RRT<select id="mRrt"><option value=""></option>'+opt(['HD','CAPD','KT','Palliative','รอคิว CAPD','รอตัดสินใจ','เสียชีวิต'],p.rrt)+'</select></label>'+
+    '<label style="grid-column:1/-1">ที่อยู่<input id="mAddr" value="'+esc(p.addr)+'"></label>'+
+    '<label style="grid-column:1/-1">หมายเหตุ<input id="mNote" value="'+esc(p.note)+'"></label>'+
+    '</div><div style="margin-top:12px"><button class="btn primary" id="mSave">บันทึก</button> <button class="btn" id="mClose">ยกเลิก</button> <span id="mMsg" class="empty"></span></div></div>';
+  $('modal').classList.remove('hidden');
+  $('mClose').onclick=function(){$('modal').classList.add('hidden');};
+  $('mSave').onclick=function(){
+    var u=S.units.filter(function(x){return x.unit===$('mUnit').value;})[0];
+    var rec={hn:$('mHn').value.trim(),name:$('mName').value.trim(),sex:$('mSex').value,age:$('mAge').value,clinic:$('mClinic').value,unit:$('mUnit').value,hcode:u?u.hcode:(p.hcode||''),rrt:$('mRrt').value,addr:$('mAddr').value,note:$('mNote').value};
+    $('mMsg').textContent='กำลังบันทึก…';
+    google.script.run.withSuccessHandler(function(){
+        var t=S.byHn[rec.hn];if(!t){t={};S.patients.push(t);}
+        Object.keys(rec).forEach(function(k){t[k]=k==='age'?Number(rec[k]):rec[k];});
+        index();$('modal').classList.add('hidden');toast('บันทึกแล้ว');renderReg();renderDash();})
+      .withFailureHandler(function(e){$('mMsg').textContent='บันทึกไม่สำเร็จ: '+e.message;}).savePatient(rec);
+  };
+}
+
+// ---------- follow-up ----------
+function followRows(){
+  var u=$('wUnit').value,t=$('wType').value,cut=new Date(new Date(S.today)-365*864e5).toISOString().slice(0,10);
+  return S.patients.filter(function(p){if(u&&p.unit!==u)return false;if(p.rrt==='เสียชีวิต')return false;
+    if(t==='g45')return (p.stage==='G4'||p.stage==='G5')&&!RRT_ACTIVE[p.rrt];
+    if(t==='drop')return p.slope!=null&&p.slope<-5;
+    if(t==='overdue')return !p.crDate||p.crDate<cut;
+    if(t==='k')return p.k!=null&&p.k>5.5;}).sort(function(a,b){return (a.eg==null?999:a.eg)-(b.eg==null?999:b.eg);});
+}
+function renderFollow(){
+  var rows=followRows();
+  $('wTable').innerHTML='<div class="sub">'+fmt(rows.length)+' คน</div><table><tr><th>HN</th><th>ชื่อ-สกุล</th><th class="n">อายุ</th><th>คลินิก</th><th>หน่วยบริการ</th><th class="n">eGFR</th><th>Stage</th><th>ตรวจล่าสุด</th><th class="n">แนวโน้ม/ปี</th><th class="n">K</th><th>RRT</th></tr>'+
+    rows.slice(0,500).map(function(p){return '<tr><td>'+esc(p.hn)+'</td><td>'+esc(p.name)+'</td><td class="n">'+esc(p.age)+'</td><td>'+esc(p.clinic)+'</td><td>'+esc(p.unit)+'</td><td class="n">'+fmt(p.eg,1)+'</td><td class="'+stCls(p.stage)+'">'+esc(p.stage||'–')+'</td><td>'+thDate(p.crDate)+'</td><td class="n">'+fmt(p.slope,1)+'</td><td class="n">'+fmt(p.k,1)+'</td><td>'+esc(p.rrt)+'</td></tr>';}).join('')+'</table>'+(rows.length>500?'<div class="empty">แสดง 500 รายการแรก ดาวน์โหลด CSV เพื่อดูทั้งหมด</div>':'');
+}
+function csv(){
+  var rows=followRows(),q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';};
+  var lines=[['HN','ชื่อ-สกุล','อายุ','คลินิก','หน่วยบริการ','eGFR','Stage','วันที่ตรวจล่าสุด','แนวโน้ม eGFR ต่อปี','K','RRT'].map(q).join(',')];
+  rows.forEach(function(p){lines.push([p.hn,p.name,p.age,p.clinic,p.unit,p.eg,p.stage,p.crDate,p.slope==null?'':p.slope.toFixed(1),p.k,p.rrt].map(q).join(','));});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv'}));a.download='ckd_followup_'+$('wType').value+'.csv';a.click();
+}
+
+// ---------- wiring ----------
+var TITLES={dash:'CKD Overview Dashboard',entry:'บันทึกผลตรวจ',reg:'ทะเบียนผู้ป่วย',follow:'รายชื่อผู้ป่วยที่ต้องติดตาม'};
+function show(t){$('pageTitle').textContent=TITLES[t];['dash','entry','reg','follow'].forEach(function(x){$('v-'+x).classList.toggle('hidden',x!==t);});
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  if(t==='reg')renderReg();if(t==='follow')renderFollow();}
+function init(data){
+  S.patients=data.patients;S.labs=data.labs;S.units=data.units;S.today=data.today;
+  S.patients.forEach(function(p){p.hn=String(p.hn);p.age=p.age==null?null:Number(p.age);});
+  S.labs.forEach(function(l){l.hn=String(l.hn);});
+  if(!S.units.length){var seen={};S.patients.forEach(function(p){if(p.unit&&!seen[p.unit]){seen[p.unit]=1;S.units.push({unit:p.unit,hcode:p.hcode});}});}
+  index();
+  var uo=S.units.map(function(u){return '<option>'+esc(u.unit)+'</option>';}).join('');
+  ['fUnit','rUnit','wUnit'].forEach(function(i){$(i).insertAdjacentHTML('beforeend',uo);});
+  try{$('lBy').value=localStorage.getItem('ckd_by')||data.user||'';}catch(e){$('lBy').value=data.user||'';}
+  $('status').textContent='ข้อมูล ณ '+thDate(S.today)+' · ผู้ป่วย '+fmt(S.patients.length)+' คน · ผลตรวจ '+fmt(S.labs.length)+' รายการ';
+  renderDash();
+}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.t);};});
+['fUnit','fClinic','fAlive'].forEach(function(i){$(i).onchange=renderDash;});
+['rUnit','rClinic','rStage'].forEach(function(i){$(i).onchange=function(){regPage=0;renderReg();};});
+$('rQ').oninput=function(){regPage=0;renderReg();};
+['wUnit','wType'].forEach(function(i){$(i).onchange=renderFollow;});
+$('wCsv').onclick=csv;$('rAdd').onclick=function(){editPt(null);};
+$('q').oninput=function(){$('qres').innerHTML=search($('q').value).map(function(p){return '<div class="list-item" data-hn="'+esc(p.hn)+'"><b>'+esc(p.hn)+'</b> '+esc(p.name)+' <span class="empty">'+esc(p.clinic)+' · '+esc(p.unit)+'</span></div>';}).join('');};
+$('qres').onclick=function(e){var t=e.target.closest('[data-hn]');if(t)selectPt(t.dataset.hn);};
+$('rTable').onclick=function(e){var t=e.target.closest('[data-edit]');if(t)editPt(t.dataset.edit);var l=e.target.closest('[data-lab]');if(l){show('entry');selectPt(l.dataset.lab);}};
+$('lCr').oninput=autoEgfr;$('lEgfr').oninput=function(){$('lStage').value=stageOf($('lEgfr').value===''?null:$('lEgfr').value);};
+$('lSave').onclick=saveLab;
+google.script.run.withSuccessHandler(function(r){init(JSON.parse(r));}).withFailureHandler(function(e){$('status').textContent='โหลดข้อมูลไม่สำเร็จ: '+e.message;}).getData();
+</script>
+</body>
+</html>
